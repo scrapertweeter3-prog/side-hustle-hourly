@@ -57,11 +57,16 @@ def main():
 
     if not 0.0 <= args.cut <= 1.0:
         p.error("--cut must be between 0 and 1")
-    if args.alt_gross or args.alt_paid:
-        if not (args.alt_gross and args.alt_paid):
+    if args.paid + args.unpaid <= 0:
+        p.error("--paid + --unpaid must be > 0")
+    has_alt = args.alt_gross is not None or args.alt_paid is not None
+    if has_alt:
+        if args.alt_gross is None or args.alt_paid is None:
             p.error("--alt-gross and --alt-paid go together")
         if not 0.0 <= args.alt_cut <= 1.0:
             p.error("--alt-cut must be between 0 and 1")
+        if args.alt_paid + args.alt_unpaid <= 0:
+            p.error("--alt-paid + --alt-unpaid must be > 0")
 
     net = net_cash(args.gross, args.cut, args.costs)
     rate = hourly_rate(net, args.paid, args.unpaid)
@@ -74,7 +79,7 @@ def main():
     }
 
     cmp_exit = 0
-    if args.alt_gross:
+    if has_alt:
         alt_net = net_cash(args.alt_gross, args.alt_cut, args.alt_costs)
         alt_rate = hourly_rate(alt_net, args.alt_paid, args.alt_unpaid)
         out["alt_true_hourly"] = round(alt_rate, 2)
@@ -95,7 +100,7 @@ def main():
         if args.min_wage > 0:
             rate_line += f"  (minimum wage: ${args.min_wage:.2f})"
         print(rate_line)
-        if args.alt_gross:
+        if has_alt:
             print(f"Alt gig true rate     {out['alt_true_hourly']:>9.2f}")
             gap = out["gap_per_hour_raw"]
             gap_label = (

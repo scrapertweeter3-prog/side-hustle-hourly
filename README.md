@@ -50,6 +50,10 @@ Winner: Gig A, by $3.75/hr
 Exit code 1 when the first gig loses the comparison, so a script can gate
 it. This status also applies to `--json` machine output.
 
+Paid and unpaid hours must add up to more than zero for each gig. Zero
+paid hours are valid when unpaid hours supply a positive total; a zero-hour
+gig exits with usage error 2 rather than reporting a $0.00 hourly rate.
+
 ## Honest limits
 
 The tool does exact arithmetic on numbers only you supply: the platform
