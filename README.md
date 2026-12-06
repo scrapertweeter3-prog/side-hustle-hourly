@@ -22,6 +22,10 @@ your machine.
 - **Rate sanity line** = your state's minimum wage printed next to your
   result, so the number lands next to something real
 
+Comparisons use rates before display rounding. Text labels a nonzero gap
+below one cent as "under $0.01/hr". JSON retains the rounded `gap_per_hour`
+and includes `gap_per_hour_raw` so scripts can inspect the full-precision gap.
+
 ## Usage
 
 ```
@@ -44,7 +48,7 @@ Winner: Gig A, by $3.75/hr
 ```
 
 Exit code 1 when the first gig loses the comparison, so a script can gate
-it. `--json` for machine output.
+it. This status also applies to `--json` machine output.
 
 ## Honest limits
 

@@ -79,7 +79,9 @@ def main():
         alt_rate = hourly_rate(alt_net, args.alt_paid, args.alt_unpaid)
         out["alt_true_hourly"] = round(alt_rate, 2)
         out["winner"] = "A" if rate >= alt_rate else "B"
-        out["gap_per_hour"] = round(abs(rate - alt_rate), 2)
+        raw_gap = abs(rate - alt_rate)
+        out["gap_per_hour"] = round(raw_gap, 2)
+        out["gap_per_hour_raw"] = raw_gap
         if rate < alt_rate:
             cmp_exit = 1
 
@@ -95,9 +97,13 @@ def main():
         print(rate_line)
         if args.alt_gross:
             print(f"Alt gig true rate     {out['alt_true_hourly']:>9.2f}")
-            print(f"Winner: Gig {out['winner']}, by ${out['gap_per_hour']:.2f}/hr")
+            gap = out["gap_per_hour_raw"]
+            gap_label = (
+                "under $0.01" if 0 < gap < 0.01 else f"${out['gap_per_hour']:.2f}"
+            )
+            print(f"Winner: Gig {out['winner']}, by {gap_label}/hr")
 
-    sys.exit(cmp_exit if not args.json else 0)
+    sys.exit(cmp_exit)
 
 
 if __name__ == "__main__":
