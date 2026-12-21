@@ -15,6 +15,7 @@ loses, 2 usage error (bad numbers).
 
 import argparse
 import json
+import math
 import sys
 
 MIN_WAGE = 7.25  # US federal, printed as context only
@@ -25,6 +26,8 @@ def _positive(text):
         val = float(text)
     except ValueError:
         raise argparse.ArgumentTypeError(f"not a number: {text!r}")
+    if not math.isfinite(val):
+        raise argparse.ArgumentTypeError(f"must be a finite number, got {text!r}")
     if val < 0:
         raise argparse.ArgumentTypeError(f"must be >= 0, got {val}")
     return val
